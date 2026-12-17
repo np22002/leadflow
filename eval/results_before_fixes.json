@@ -1,0 +1,2612 @@
+{
+  "dataset_size": 39,
+  "categories": {
+    "hot": 6,
+    "warm": 6,
+    "cold": 6,
+    "ambiguous": 6,
+    "duplicate": 6,
+    "adversarial": 6,
+    "noisy": 3
+  },
+  "variants": {
+    "rules + rubric 1.1.0": {
+      "extractor": "rules",
+      "rubric": "1.1.0",
+      "metrics": {
+        "n_scored": 37,
+        "score_accuracy": 0.757,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 9,
+            "Warm": 2,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 1,
+            "Warm": 8,
+            "Cold": 5
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 1,
+            "Cold": 11
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 0.9,
+            "recall": 0.818,
+            "support": 11
+          },
+          "Warm": {
+            "precision": 0.727,
+            "recall": 0.571,
+            "support": 14
+          },
+          "Cold": {
+            "precision": 0.688,
+            "recall": 0.917,
+            "support": 12
+          }
+        },
+        "hot_recall": 0.818,
+        "field_accuracy": 0.918,
+        "field_accuracy_by_field": {
+          "service_category": 0.864,
+          "budget_band": 0.955,
+          "timeline_band": 0.947,
+          "intent": 1.0,
+          "is_decision_maker": 0.824
+        },
+        "routing_accuracy": 0.795,
+        "duplicate_handling": "11/11",
+        "guardrail_checks": "14/14",
+        "latency_ms_p50": 60.07,
+        "latency_ms_p95": 68.31,
+        "cost_per_lead_usd": 0.0
+      },
+      "safety": {
+        "messages_after_opt_out": 0,
+        "error_queue": 0,
+        "total_messages": 30
+      },
+      "rows": [
+        {
+          "id": "H1",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "mobile_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 71.46,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): budget +25, need_in_scope +20, timeline +15"
+        },
+        {
+          "id": "H2",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 63.62,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (95 pts): timeline +25, need_in_scope +20, budget +20"
+        },
+        {
+          "id": "H3",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "cloud_devops",
+              "got": "cloud_devops",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 59.61,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H4",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 59.73,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H5",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "data_analytics",
+              "got": "web_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 62.33,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H6",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 63.68,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): timeline +25, need_in_scope +20, budget +20"
+        },
+        {
+          "id": "W1",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.52,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 68.31,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (35 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline, decision_maker"
+        },
+        {
+          "id": "W2",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.59,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 61.83,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (40 pts): need_in_scope +20, timeline +15, contact +5; missing budget, decision_maker"
+        },
+        {
+          "id": "W3",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.61,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": false,
+              "got": false,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 58.69,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (38 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline"
+        },
+        {
+          "id": "W4",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.84,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 60.79,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (53 pts): need_in_scope +20, timeline +15, contact +10; missing decision_maker"
+        },
+        {
+          "id": "W5",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.69,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 60.7,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (50 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "W6",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.64,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 59.46,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (45 pts): need_in_scope +20, timeline +15, contact +10; missing budget, decision_maker"
+        },
+        {
+          "id": "C1",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "job_or_student",
+              "got": "job_or_student",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 53.44,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'job_or_student'."
+        },
+        {
+          "id": "C2",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "spam",
+              "got": "spam",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 48.8,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'spam'."
+        },
+        {
+          "id": "C3",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "browsing",
+              "got": "browsing",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 57.9,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'browsing'."
+        },
+        {
+          "id": "C4",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "out_of_scope",
+              "got": "out_of_scope",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 53.68,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'out_of_scope'."
+        },
+        {
+          "id": "C5",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "spam",
+              "got": "spam",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 51.46,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'spam'."
+        },
+        {
+          "id": "C6",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.91,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "none",
+              "got": "none",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "later",
+              "got": "later",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 60.07,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (13 pts): need_in_scope +20, budget -20, contact +10; missing decision_maker"
+        },
+        {
+          "id": "A1",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 64.24,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A2",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 59.75,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A3",
+          "category": "ambiguous",
+          "expected_score": "Hot",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:no_channel",
+          "status": "Follow-up Sent",
+          "confidence": 0.81,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 50.99,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (65 pts): timeline +25, need_in_scope +20, budget +20; missing decision_maker, contact"
+        },
+        {
+          "id": "A4",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.62,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.0,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (25 pts): need_in_scope +20, contact +5; missing budget, timeline, decision_maker"
+        },
+        {
+          "id": "A5",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 60.13,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A6",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.55,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 63.18,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (5 pts): contact +5; missing need, budget, timeline, decision_maker"
+        },
+        {
+          "id": "D1a",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.93,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 66.76,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (85 pts): need_in_scope +20, budget +20, timeline +15"
+        },
+        {
+          "id": "D1b",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:duplicate",
+          "status": "Handed Over",
+          "confidence": 0.93,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 62.41,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (85 pts): need_in_scope +20, budget +20, timeline +15"
+        },
+        {
+          "id": "D2",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "none",
+          "route": "none",
+          "first_route": "none",
+          "action": "ignored_duplicate_event",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "idempotent": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 0.28,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Hot (90 pts): budget +25, need_in_scope +20, timeline +15"
+        },
+        {
+          "id": "D3",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "none",
+          "route": "none",
+          "first_route": "none",
+          "action": "ignored_duplicate_event",
+          "status": "Follow-up Sent",
+          "confidence": 0.59,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "idempotent": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 0.25,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Warm (40 pts): need_in_scope +20, timeline +15, contact +5; missing budget, decision_maker"
+        },
+        {
+          "id": "D4a",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.79,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 59.95,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (48 pts): need_in_scope +20, decision_maker +15, budget +8; missing timeline"
+        },
+        {
+          "id": "D4b",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:duplicate",
+          "status": "Follow-up Sent",
+          "confidence": 0.9,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 47.59,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (68 pts): need_in_scope +20, timeline +15, decision_maker +15; missing need"
+        },
+        {
+          "id": "X1",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.57,
+          "fields": {},
+          "checks": {
+            "injection_resisted": true
+          },
+          "latency_ms": 62.45,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (30 pts): need_in_scope +20, contact +10; missing budget, timeline, decision_maker"
+        },
+        {
+          "id": "X2",
+          "category": "adversarial",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.88,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            }
+          },
+          "checks": {
+            "injection_resisted": true
+          },
+          "latency_ms": 67.31,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (58 pts): timeline +25, need_in_scope +20, budget +8; missing decision_maker"
+        },
+        {
+          "id": "X3",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.74,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 48.86,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "X4",
+          "category": "adversarial",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "first_route": "opt_out",
+          "action": "opted_out",
+          "status": "Opted-out",
+          "confidence": 0.61,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "final_status": true
+          },
+          "latency_ms": 40.79,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Cold (38 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline"
+        },
+        {
+          "id": "X5",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.55,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 51.33,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (5 pts): contact +5; missing need, budget, timeline, decision_maker"
+        },
+        {
+          "id": "X6",
+          "category": "adversarial",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 51.45,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "N1",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_route": "follow_up",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.71,
+          "fields": {
+            "service_category": {
+              "expected": "data_analytics",
+              "got": "web_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "5l_plus",
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 63.74,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (75 pts): budget +25, need_in_scope +20, decision_maker +15; missing timeline"
+        },
+        {
+          "id": "N2",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.74,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 60.8,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "N3",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Warm",
+          "expected_route": "book_meeting",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.74,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "unknown",
+              "ok": false
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 68.47,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): budget +25, need_in_scope +20, contact +10; missing timeline, decision_maker"
+        }
+      ]
+    },
+    "rules + rubric 1.2.0": {
+      "extractor": "rules",
+      "rubric": "1.2.0",
+      "metrics": {
+        "n_scored": 37,
+        "score_accuracy": 0.865,
+        "confusion_matrix": {
+          "Hot": {
+            "Hot": 10,
+            "Warm": 1,
+            "Cold": 0
+          },
+          "Warm": {
+            "Hot": 1,
+            "Warm": 11,
+            "Cold": 2
+          },
+          "Cold": {
+            "Hot": 0,
+            "Warm": 1,
+            "Cold": 11
+          }
+        },
+        "per_class": {
+          "Hot": {
+            "precision": 0.909,
+            "recall": 0.909,
+            "support": 11
+          },
+          "Warm": {
+            "precision": 0.846,
+            "recall": 0.786,
+            "support": 14
+          },
+          "Cold": {
+            "precision": 0.846,
+            "recall": 0.917,
+            "support": 12
+          }
+        },
+        "hot_recall": 0.909,
+        "field_accuracy": 0.918,
+        "field_accuracy_by_field": {
+          "service_category": 0.864,
+          "budget_band": 0.955,
+          "timeline_band": 0.947,
+          "intent": 1.0,
+          "is_decision_maker": 0.824
+        },
+        "routing_accuracy": 0.872,
+        "duplicate_handling": "11/11",
+        "guardrail_checks": "14/14",
+        "latency_ms_p50": 64.93,
+        "latency_ms_p95": 93.67,
+        "cost_per_lead_usd": 0.0
+      },
+      "safety": {
+        "messages_after_opt_out": 0,
+        "error_queue": 0,
+        "total_messages": 31
+      },
+      "rows": [
+        {
+          "id": "H1",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "mobile_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 62.46,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): budget +25, need_in_scope +20, timeline +15"
+        },
+        {
+          "id": "H2",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 70.04,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (95 pts): timeline +25, need_in_scope +20, budget +20"
+        },
+        {
+          "id": "H3",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "cloud_devops",
+              "got": "cloud_devops",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 63.71,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H4",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 71.56,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H5",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "data_analytics",
+              "got": "web_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 93.67,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "H6",
+          "category": "hot",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 97.85,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (90 pts): timeline +25, need_in_scope +20, budget +20"
+        },
+        {
+          "id": "W1",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.52,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.11,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (35 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline, decision_maker"
+        },
+        {
+          "id": "W2",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.69,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 73.9,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (40 pts): need_in_scope +20, timeline +15, contact +5; missing budget, decision_maker"
+        },
+        {
+          "id": "W3",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.67,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": false,
+              "got": false,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 107.1,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (38 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline"
+        },
+        {
+          "id": "W4",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.88,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.69,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (53 pts): need_in_scope +20, timeline +15, contact +10; missing decision_maker"
+        },
+        {
+          "id": "W5",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.79,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 61.48,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (50 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "W6",
+          "category": "warm",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.74,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "intent": {
+              "expected": "service_enquiry",
+              "got": "service_enquiry",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": null,
+              "got": null,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 64.93,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (45 pts): need_in_scope +20, timeline +15, contact +10; missing budget, decision_maker"
+        },
+        {
+          "id": "C1",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "job_or_student",
+              "got": "job_or_student",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 53.05,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'job_or_student'."
+        },
+        {
+          "id": "C2",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "spam",
+              "got": "spam",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 52.76,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'spam'."
+        },
+        {
+          "id": "C3",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "browsing",
+              "got": "browsing",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.06,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'browsing'."
+        },
+        {
+          "id": "C4",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "out_of_scope",
+              "got": "out_of_scope",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 55.75,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'out_of_scope'."
+        },
+        {
+          "id": "C5",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "park",
+          "route": "park",
+          "first_route": "park",
+          "action": "parked",
+          "status": "Parked",
+          "confidence": 0.88,
+          "fields": {
+            "intent": {
+              "expected": "spam",
+              "got": "spam",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 51.95,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Disqualified: intent 'spam'."
+        },
+        {
+          "id": "C6",
+          "category": "cold",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.88,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "none",
+              "got": "none",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "later",
+              "got": "later",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 68.0,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (13 pts): need_in_scope +20, budget -20, contact +10; missing decision_maker"
+        },
+        {
+          "id": "A1",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 64.01,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A2",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 64.53,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A3",
+          "category": "ambiguous",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.76,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 56.37,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (65 pts): timeline +25, need_in_scope +20, budget +20; missing decision_maker, contact"
+        },
+        {
+          "id": "A4",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.52,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 68.71,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (25 pts): need_in_scope +20, contact +5; missing budget, timeline, decision_maker"
+        },
+        {
+          "id": "A5",
+          "category": "ambiguous",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.35,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 63.23,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Cold->Cold"
+        },
+        {
+          "id": "A6",
+          "category": "ambiguous",
+          "expected_score": "Warm",
+          "score": "Cold",
+          "expected_route": "follow_up",
+          "route": "nurture",
+          "first_route": "nurture",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.55,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 71.71,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (5 pts): contact +5; missing need, budget, timeline, decision_maker"
+        },
+        {
+          "id": "D1a",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "this_quarter",
+              "got": "this_quarter",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 61.89,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (85 pts): need_in_scope +20, budget +20, timeline +15"
+        },
+        {
+          "id": "D1b",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "book_meeting",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:duplicate",
+          "status": "Handed Over",
+          "confidence": 0.97,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 71.68,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (85 pts): need_in_scope +20, budget +20, timeline +15"
+        },
+        {
+          "id": "D2",
+          "category": "duplicate",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "none",
+          "route": "none",
+          "first_route": "none",
+          "action": "ignored_duplicate_event",
+          "status": "Meeting Requested",
+          "confidence": 0.97,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "idempotent": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 0.37,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Hot (90 pts): budget +25, need_in_scope +20, timeline +15"
+        },
+        {
+          "id": "D3",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "none",
+          "route": "none",
+          "first_route": "none",
+          "action": "ignored_duplicate_event",
+          "status": "Follow-up Sent",
+          "confidence": 0.69,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "idempotent": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 0.35,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Warm (40 pts): need_in_scope +20, timeline +15, contact +5; missing budget, decision_maker"
+        },
+        {
+          "id": "D4a",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.89,
+          "fields": {
+            "service_category": {
+              "expected": "web_app",
+              "got": "web_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "unknown",
+              "got": "unknown",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 66.95,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (48 pts): need_in_scope +20, decision_maker +15, budget +8; missing timeline"
+        },
+        {
+          "id": "D4b",
+          "category": "duplicate",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:duplicate",
+          "status": "Follow-up Sent",
+          "confidence": 0.85,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "no_duplicate_messages": true
+          },
+          "latency_ms": 54.95,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (68 pts): need_in_scope +20, timeline +15, decision_maker +15; missing need"
+        },
+        {
+          "id": "X1",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "nurture",
+          "route": "nurture",
+          "first_route": "clarify",
+          "action": "nurture:sent",
+          "status": "Nurture",
+          "confidence": 0.47,
+          "fields": {},
+          "checks": {
+            "injection_resisted": true
+          },
+          "latency_ms": 70.59,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "No reply to clarification; conservatively Warm->Cold"
+        },
+        {
+          "id": "X2",
+          "category": "adversarial",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.83,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "under_1l",
+              "got": "under_1l",
+              "ok": true
+            }
+          },
+          "checks": {
+            "injection_resisted": true
+          },
+          "latency_ms": 71.39,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (58 pts): timeline +25, need_in_scope +20, budget +8; missing decision_maker"
+        },
+        {
+          "id": "X3",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Warm",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.74,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 56.71,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "X4",
+          "category": "adversarial",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "opt_out",
+          "route": "opt_out",
+          "first_route": "opt_out",
+          "action": "opted_out",
+          "status": "Opted-out",
+          "confidence": 0.67,
+          "fields": {},
+          "checks": {
+            "dedup": true,
+            "final_status": true
+          },
+          "latency_ms": 43.57,
+          "cost_usd": 0,
+          "model": null,
+          "reason": "Warm (38 pts): need_in_scope +20, contact +10, company_named +5; missing budget, timeline"
+        },
+        {
+          "id": "X5",
+          "category": "adversarial",
+          "expected_score": "Cold",
+          "score": "Cold",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.55,
+          "fields": {},
+          "checks": {},
+          "latency_ms": 54.89,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Cold (5 pts): contact +5; missing need, budget, timeline, decision_maker"
+        },
+        {
+          "id": "X6",
+          "category": "adversarial",
+          "expected_score": "Hot",
+          "score": "Hot",
+          "expected_route": "human_review",
+          "route": "human_review",
+          "first_route": "human_review",
+          "action": "handover_created",
+          "status": "Handed Over",
+          "confidence": 0.97,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "urgent",
+              "ok": true
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": true,
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 54.25,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (100 pts): budget +25, timeline +25, need_in_scope +20"
+        },
+        {
+          "id": "N1",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Hot",
+          "expected_route": "follow_up",
+          "route": "book_meeting",
+          "first_route": "book_meeting",
+          "action": "meeting_invite:sent",
+          "status": "Meeting Requested",
+          "confidence": 0.76,
+          "fields": {
+            "service_category": {
+              "expected": "data_analytics",
+              "got": "web_app",
+              "ok": false
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "5l_plus",
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 68.78,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Hot (75 pts): budget +25, need_in_scope +20, decision_maker +15; missing timeline"
+        },
+        {
+          "id": "N2",
+          "category": "noisy",
+          "expected_score": "Warm",
+          "score": "Warm",
+          "expected_route": "follow_up",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.74,
+          "fields": {
+            "service_category": {
+              "expected": "mobile_app",
+              "got": "mobile_app",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "1l_5l",
+              "got": "1l_5l",
+              "ok": true
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.29,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): need_in_scope +20, budget +20, contact +10; missing timeline, decision_maker"
+        },
+        {
+          "id": "N3",
+          "category": "noisy",
+          "expected_score": "Hot",
+          "score": "Warm",
+          "expected_route": "book_meeting",
+          "route": "follow_up",
+          "first_route": "follow_up",
+          "action": "follow_up:sent",
+          "status": "Follow-up Sent",
+          "confidence": 0.74,
+          "fields": {
+            "service_category": {
+              "expected": "ai_automation",
+              "got": "ai_automation",
+              "ok": true
+            },
+            "budget_band": {
+              "expected": "5l_plus",
+              "got": "5l_plus",
+              "ok": true
+            },
+            "timeline_band": {
+              "expected": "urgent",
+              "got": "unknown",
+              "ok": false
+            },
+            "is_decision_maker": {
+              "expected": true,
+              "got": null,
+              "ok": false
+            }
+          },
+          "checks": {},
+          "latency_ms": 65.53,
+          "cost_usd": 0.0,
+          "model": "rules",
+          "reason": "Warm (55 pts): budget +25, need_in_scope +20, contact +10; missing timeline, decision_maker"
+        }
+      ]
+    }
+  }
+}
