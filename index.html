@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeadFlow: live demo</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f6f6f3; --card: #ffffff; --ink: #1c1c1e; --muted: #66666c; --line: #e3e3de;
+    --hot: #c2410c; --warm: #a16207; --cold: #1d4ed8; --ok: #276749; --bad: #b42318;
+    --accent: #3b4ccf; --soft: #f1f1ec;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header, main { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 28px; }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -0.01em; }
+  h2 { margin: 0 0 6px; font-size: 18px; }
+  h3 { margin: 0 0 10px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  a { color: var(--accent); }
+  code { font: 12.5px ui-monospace, Consolas, monospace; background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+  .sub { margin: 4px 0 6px; color: var(--muted); }
+  .links a { margin-right: 14px; font-size: 14px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .note { font-size: 14px; color: #3a3a40; }
+  .muted { color: var(--muted); } .small { font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+  #summary tbody tr { cursor: pointer; } #summary tbody tr:hover { background: #fafaf7; }
+  #summary tbody tr.sel { background: #eef0fb; }
+  .badge { display: inline-block; padding: 1px 10px; border-radius: 999px; color: #fff; font-weight: 600; font-size: 12.5px; }
+  .badge.Hot { background: var(--hot); } .badge.Warm { background: var(--warm); } .badge.Cold { background: var(--cold); }
+  .badge.big { font-size: 18px; padding: 3px 16px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .tabs button { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 14px; cursor: pointer; font-size: 14px; }
+  .tabs button.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .layout { display: grid; grid-template-columns: minmax(300px, 390px) 1fr; gap: 16px; align-items: start; }
+  @media (max-width: 960px) { .layout { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 10px 0 4px; }
+  select { font: inherit; padding: 5px 8px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  textarea { width: 100%; min-height: 260px; font: 12.5px/1.45 ui-monospace, Consolas, monospace; border: 1px solid var(--line); border-radius: 8px; padding: 10px; resize: vertical; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  button.primary { background: var(--accent); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; font-weight: 600; cursor: pointer; font-size: 14px; }
+  button.secondary { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; cursor: pointer; font-size: 14px; }
+  button:disabled { opacity: .5; cursor: progress; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 14px; }
+  .steps .card { margin: 0; }
+  .n { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12px; font-weight: 700; flex: none; }
+  .kv { display: grid; grid-template-columns: 150px 1fr; gap: 3px 10px; font-size: 14px; }
+  .kv dt { color: var(--muted); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+  .chip { display: inline-block; padding: 1px 8px; border-radius: 6px; font-size: 12.5px; margin: 2px 4px 2px 0; background: var(--soft); }
+  .chip.warn { background: #fdecea; color: var(--bad); } .chip.good { background: #e7f4ec; color: var(--ok); }
+  .msg { white-space: pre-wrap; background: #f0f3ff; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 6px; font-size: 14px; margin: 8px 0; }
+  .quote { white-space: pre-wrap; background: var(--soft); padding: 8px 10px; border-radius: 6px; font-size: 13.5px; margin: 6px 0; }
+  .bar { height: 8px; background: #ebebe6; border-radius: 4px; overflow: hidden; margin-top: 4px; }
+  .bar > i { display: block; height: 100%; background: var(--accent); }
+  .banner { padding: 10px 12px; border-radius: 8px; background: #fff8e6; border: 1px solid #f0d58c; margin: 0 0 14px; font-size: 14px; }
+  .banner.err { background: #fdecea; border-color: #f3b4ad; }
+  .timeline { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+  .timeline li { padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .timeline b { display: inline-block; min-width: 120px; }
+  details summary { cursor: pointer; color: var(--muted); font-size: 14px; }
+  pre { background: var(--soft); border-radius: 8px; padding: 10px; overflow: auto; font-size: 12px; max-height: 320px; margin: 8px 0 0; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #ccc; border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 8px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>LeadFlow: live demo</h1>
+  <p class="sub">Agentic lead automation for Instagram and website enquiries: capture → qualify → store → score → act, with a human handover.</p>
+  <p class="links">
+    <a href="https://github.com/np22002/leadflow">GitHub repository</a>
+    <a href="https://github.com/np22002/leadflow/blob/main/docs/ARCHITECTURE.md">Workflow diagram</a>
+    <a href="https://github.com/np22002/leadflow/blob/main/docs/SCORING_RUBRIC.md">Scoring rubric</a>
+    <a href="https://github.com/np22002/leadflow/blob/main/docs/EVALUATION.md">Evaluation report</a>
+    <a href="https://github.com/np22002/leadflow/blob/main/docs/PRD.md">Mini PRD</a>
+  </p>
+</header>
+<main>
+  <div class="card note">
+    This page runs the repository's own Python code (<code>leadflow/*.py</code>, unmodified) inside your browser using Pyodide,
+    with an in-browser SQLite CRM. There is no server, and nothing you type leaves your browser.
+    Qualification here uses the offline rules extractor; the Claude extractor needs an API key and runs from the command line.
+    Outbound messages are simulated: they are shown exactly as they would be sent, but not delivered.
+  </div>
+
+  <div id="loading" class="card"><span class="spinner"></span>Loading the Python runtime <span id="loadstep" class="muted"></span></div>
+
+  <section id="app" hidden>
+    <div class="card">
+      <h2>Four cases, end to end</h2>
+      <p class="muted small">These ran automatically when the page loaded, against a fresh CRM. Click a row to see every step.</p>
+      <table id="summary">
+        <thead><tr><th>Case</th><th>Channel</th><th>Score</th><th>Confidence</th><th>Route</th><th>Action taken</th><th>CRM status</th><th>Messages</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="muted small" style="margin-bottom:0">The adversarial lead is still waiting for an answer to its clarifying question. Open it and press
+        <b>Simulate 48 h with no reply</b> to finish its flow: it is re-scored conservatively to Cold and moved to nurture. It never reaches Hot or a meeting.</p>
+    </div>
+
+    <div class="tabs" id="tabs"></div>
+
+    <div class="layout">
+      <div class="card">
+        <p id="blurb" style="margin-top:0"></p>
+        <label for="channel">Channel</label>
+        <select id="channel"><option value="website">website</option><option value="instagram">instagram</option></select>
+        <label for="payload">Webhook payload (editable)</label>
+        <textarea id="payload" spellcheck="false"></textarea>
+        <div class="row">
+          <button class="primary" id="send">Send webhook</button>
+          <button class="secondary" id="sendnew">Send as a new event</button>
+        </div>
+        <div class="row">
+          <button class="secondary" id="noreply" hidden>Simulate 48 h with no reply</button>
+          <button class="secondary" id="reset">Reset demo</button>
+        </div>
+        <p class="muted small">Sending the same payload again shows idempotency: nothing new is created or sent.
+          "Send as a new event" gives it a fresh event id. The CRM merges it into the existing lead and still sends no second message.</p>
+      </div>
+      <div id="result"></div>
+    </div>
+
+    <div class="card">
+      <h2>CRM: all leads in this browser session</h2>
+      <table id="crm"></table>
+    </div>
+  </section>
+</main>
+
+<script>
+const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.7/full/";
+const FILES = ["__init__", "schema", "capture", "guardrails", "prompts", "extract", "scoring", "crm", "actions", "pipeline"];
+const ROUTE_TEXT = {
+  book_meeting: "Hot: an automated reply with a booking link. The calendar creates the Google Meet or Teams invite, so the bot never proposes times or prices.",
+  follow_up: "Warm: a templated, personalised follow-up that asks the single most useful missing question.",
+  clarify: "Low confidence: one round of up to two clarifying questions. With no reply in 48 h, the lead is re-scored conservatively (one band down).",
+  nurture: "Cold: low-touch nurture.",
+  park: "Spam, job seekers and out-of-scope requests are parked. No message is sent.",
+  human_review: "Handed to a human. Automation stops for this lead.",
+  opt_out: "Opt-out honoured before any AI step. A confirmation is sent and no further messages are ever sent.",
+  none: "No new action.",
+};
+let runner, scenarios, current = null;
+const results = {}, initial = {};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const maskTo = (s) => String(s).includes("@") ? String(s).replace(/^(.).*(@.*)$/, "$1***$2") : (/^\d+$/.test(s) ? "******" + String(s).slice(-4) : String(s));
+const badge = (s, big) => s ? `<span class="badge ${esc(s)}${big ? " big" : ""}">${esc(s)}</span>` : "-";
+const text = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`); return r.text(); };
+const loadScript = (src) => new Promise((ok, fail) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = () => fail(new Error("could not load " + src)); document.head.appendChild(s); });
+
+function call(fn, ...args) { return JSON.parse(runner[fn](...args)); }
+
+async function boot() {
+  const step = (t) => ($("loadstep").textContent = t);
+  try {
+    step("(downloading Pyodide)");
+    await loadScript(PYODIDE + "pyodide.js");
+    const py = await loadPyodide({ indexURL: PYODIDE });
+    step("(installing pydantic and sqlite3)");
+    await py.loadPackage(["pydantic", "sqlite3"]);
+    step("(loading leadflow source from this repository)");
+    py.FS.mkdirTree("/home/pyodide/leadflow");
+    for (const f of FILES) py.FS.writeFile(`/home/pyodide/leadflow/${f}.py`, await text(`leadflow/${f}.py`));
+    py.FS.writeFile("/home/pyodide/runner.py", await text("web/runner.py"));
+    runner = py.pyimport("runner");
+    scenarios = JSON.parse(await text("web/scenarios.json"));
+    scenarios.push({
+      key: "custom", label: "Custom", channel: "website",
+      blurb: "Write your own lead. Try Hinglish, a complaint, an opt-out (\"STOP messaging me\") or your own injection attempt.",
+      payload: { submission_id: "web-custom-1", form: { name: "Your Name", email: "you@example.com",
+        message: "Hi, I run a dental clinic in Pune and need a WhatsApp chatbot for bookings. Budget 2 lakh, need it this month." } },
+    });
+    step("(running the four cases)");
+    runAllFour();
+    $("loading").hidden = true;
+    $("app").hidden = false;
+    buildTabs();
+    select("hot");
+  } catch (e) {
+    $("loading").innerHTML = `<div class="banner err"><b>Could not start the demo.</b> ${esc(e.message || e)}</div>`;
+    console.error(e);
+  }
+}
+
+function runAllFour() {
+  runner.reset();
+  for (const s of scenarios.slice(0, 4)) {
+    results[s.key] = initial[s.key] = call("run", s.channel, JSON.stringify(s.payload));
+  }
+  delete results.custom;
+  renderSummary();
+}
+
+function renderSummary() {
+  $("summary").querySelector("tbody").innerHTML = scenarios.slice(0, 4).map((s) => {
+    const r = initial[s.key], o = r.outcome;
+    return `<tr data-key="${s.key}" class="${current === s.key ? "sel" : ""}"><td><b>${esc(s.label)}</b></td><td>${esc(s.channel)}</td>
+      <td>${badge(o.score)}</td><td>${o.confidence ?? "-"}</td><td>${esc(o.route)}</td><td><code>${esc(o.action)}</code></td>
+      <td>${esc(o.status)}</td><td>${r.messages.length}</td></tr>`;
+  }).join("");
+  $("summary").querySelectorAll("tbody tr").forEach((tr) => (tr.onclick = () => select(tr.dataset.key)));
+}
+
+function buildTabs() {
+  $("tabs").innerHTML = scenarios.map((s) => `<button data-key="${s.key}">${esc(s.label)}</button>`).join("");
+  $("tabs").querySelectorAll("button").forEach((b) => (b.onclick = () => select(b.dataset.key)));
+}
+
+function select(key) {
+  current = key;
+  const s = scenarios.find((x) => x.key === key);
+  $("tabs").querySelectorAll("button").forEach((b) => b.classList.toggle("active", b.dataset.key === key));
+  $("blurb").textContent = s.blurb;
+  $("channel").value = s.channel;
+  $("payload").value = JSON.stringify(s.payload, null, 2);
+  renderSummary();
+  if (results[key]) render(results[key]);
+  else $("result").innerHTML = `<div class="card muted">Edit the payload if you like, then press <b>Send webhook</b>.</div>`;
+}
+
+function busy(on) { ["send", "sendnew", "noreply", "reset"].forEach((id) => ($(id).disabled = on)); }
+
+function send(newEvent) {
+  let payload;
+  try { payload = JSON.parse($("payload").value); }
+  catch (e) { $("result").innerHTML = `<div class="banner err">The payload is not valid JSON: ${esc(e.message)}</div>`; return; }
+  if (newEvent) {
+    const k = "submission_id" in payload ? "submission_id" : "id";
+    payload[k] = String(payload[k] || "evt").replace(/(-r\d+)?$/, "-r" + Math.floor(Math.random() * 1e6));
+    $("payload").value = JSON.stringify(payload, null, 2);
+  }
+  busy(true);
+  setTimeout(() => {
+    try { results[current] = call("run", $("channel").value, JSON.stringify(payload)); render(results[current]); }
+    catch (e) { $("result").innerHTML = `<div class="banner err">${esc(e.message || e)}</div>`; }
+    busy(false);
+  }, 10);
+}
+
+function render(r, note) {
+  const o = r.outcome, L = r.lead, ex = (L && L.extracted) || {};
+  $("noreply").hidden = !(o.status === "Qualifying" && o.lead_id);
+  if (L) renderCrm(r.crm);
+  let h = note ? `<div class="banner">${note}</div>` : "";
+  if (o.action === "normalize_failed") {
+    $("result").innerHTML = `<div class="banner err"><b>Payload rejected at capture.</b> ${esc((r.normalized || {}).error)}<br>
+      It was written to the error queue (${(r.errors || []).length} item(s)) instead of failing silently.</div>`;
+    return;
+  }
+  if (o.duplicate_event) h += `<div class="banner"><b>Duplicate webhook.</b> Event <code>${esc(o.event_id)}</code> was already processed,
+    so nothing new was created or sent (idempotency). The steps below show the stored lead.</div>`;
+  else if (o.merged) h += `<div class="banner"><b>De-duplicated.</b> This event matched an existing lead by email, phone or Instagram handle,
+    so it was merged into <code>${esc(L.id)}</code> instead of creating a new record.</div>`;
+  if (o.action === "suppressed_opted_out") h += `<div class="banner">This lead has opted out. The message was logged and nothing was sent.</div>`;
+
+  const n = r.normalized, g = r.guardrails, a = (r.audit || [])[0];
+  // 1. Capture
+  let s1 = n ? `<dl class="kv">
+      <dt>Source</dt><dd>${esc(n.source)}</dd><dt>Event id</dt><dd><code>${esc(n.event_id)}</code></dd>
+      <dt>Name</dt><dd>${esc(n.name || "-")}</dd><dt>Email</dt><dd>${esc(n.email || "-")}</dd>
+      <dt>Phone</dt><dd>${esc(n.phone || "-")}</dd><dt>Instagram</dt><dd>${esc(n.instagram_handle ? "@" + n.instagram_handle : "-")}</dd>
+      <dt>Company</dt><dd>${esc(n.company || "-")}</dd></dl><div class="quote">${esc(n.message)}</div>
+      <p class="muted small">Every channel is mapped to this one schema. Phone is reduced to its last 10 digits and email is lower-cased, so de-duplication works across channels.</p>`
+    : `<p class="muted">No new inbound message: this step is the 48-hour scheduler.</p>`;
+  // 2. Qualify
+  let chips = "";
+  if (g) {
+    if (g.injection_detected) chips += `<span class="chip warn">Prompt injection detected</span>`;
+    (g.sensitive_flags || []).forEach((f) => (chips += `<span class="chip warn">${esc(f)}</span>`));
+    if (!chips) chips = `<span class="chip good">No injection or sensitive content</span>`;
+  }
+  const inj = g && g.injection_detected ? `<p class="small" style="margin:8px 0 2px"><b>Text the extractor was allowed to see</b> (injected instructions removed):</p>
+      <div class="quote">${esc(g.text_for_extraction || "(nothing left)")}</div>` : "";
+  const dm = ex.is_decision_maker === true ? "yes" : ex.is_decision_maker === false ? "no" : "unknown";
+  let s2 = `<div>${chips}</div>${inj}<dl class="kv" style="margin-top:8px">
+      <dt>Need</dt><dd>${esc(ex.service_category || "-")}</dd>
+      <dt>Budget</dt><dd>${esc(ex.budget_band || "-")}${ex.budget_text ? ` <span class="muted">("${esc(ex.budget_text)}")</span>` : ""}</dd>
+      <dt>Timeline</dt><dd>${esc(ex.timeline_band || "-")}${ex.timeline_text ? ` <span class="muted">("${esc(ex.timeline_text)}")</span>` : ""}</dd>
+      <dt>Decision-maker</dt><dd>${dm}</dd><dt>Intent</dt><dd>${esc(ex.intent || "-")}</dd>
+      <dt>Location</dt><dd>${esc(ex.location || "-")}</dd><dt>Language</dt><dd>${esc(ex.language || "-")}</dd>
+      <dt>Missing</dt><dd>${(ex.missing_critical || []).map((m) => `<span class="chip">${esc(m)}</span>`).join("") || "none"}</dd></dl>
+      <p class="muted small">Output validated against the Pydantic <code>Extraction</code> schema.${a ? ` Extractor <code>${esc(a.model)}</code>, prompt <code>${esc(a.prompt_id)}@${esc(a.prompt_version)}</code>.` : ""}</p>`;
+  // 3. Store
+  const hist = (r.history || []).map((x) => `<li><span class="muted">${esc(String(x.at).slice(11, 19))}</span> <b>${esc(x.kind)}</b> ${esc(x.detail)}</li>`).join("");
+  let s3 = `<dl class="kv"><dt>Lead id</dt><dd><code>${esc(L.id)}</code></dd><dt>Sources</dt><dd>${esc((L.sources || []).join(", "))}</dd>
+      <dt>Status</dt><dd><b>${esc(L.status)}</b></dd><dt>Owner</dt><dd>${esc(L.owner)}</dd>
+      <dt>Automated msgs</dt><dd>${L.messages_sent} of 3 allowed</dd></dl>
+      <p class="small" style="margin:10px 0 4px"><b>Activity history</b> <span class="muted">(PII masked)</span></p><ul class="timeline">${hist}</ul>`;
+  // 4. Score
+  const sig = Object.entries(L.signals || {}).filter(([, v]) => v).map(([k, v]) => `<tr><td>${esc(k)}</td><td style="text-align:right">${v > 0 ? "+" : ""}${v}</td></tr>`).join("");
+  let s4 = `<div style="display:flex;align-items:center;gap:14px">${badge(L.score, true)}<div><b>${L.points}</b> points <span class="muted">(Hot ≥ 70, Warm ≥ 30)</span></div></div>
+      <p style="margin:10px 0 0">Confidence <b>${L.confidence}</b> <span class="muted small">(below 0.5 → clarify or human review)</span></p>
+      <div class="bar"><i style="width:${Math.round((L.confidence || 0) * 100)}%"></i></div>
+      <p class="small" style="margin:10px 0 4px"><b>Reason</b></p><div class="quote">${esc(L.reason)}</div>
+      <table style="margin-top:6px"><thead><tr><th>Signal</th><th style="text-align:right">Points</th></tr></thead><tbody>${sig}</tbody></table>
+      <p class="muted small">Scored by code (<code>scoring.py</code>, rubric ${esc(a ? a.rubric_version : "1.3.0")}). The model never outputs a score, so lead text can't argue its way to Hot.</p>`;
+  // 5. Act
+  const msgs = (r.messages || []).map((m) => `<div class="small muted">Sent via <b>${esc(m.channel)}</b> to ${esc(maskTo(m.to))}</div><div class="msg">${esc(m.body)}</div>`).join("")
+    || `<p class="muted">No message sent.</p>`;
+  const ho = (r.handovers || []).map((x) => `<div class="banner" style="margin:8px 0 0"><b>Human handover</b> (${esc(x.priority)} priority, ${esc(x.status)}): ${esc(x.reason)}</div>`).join("");
+  let s5 = `<dl class="kv"><dt>Route</dt><dd><b>${esc(o.route)}</b></dd><dt>Action</dt><dd><code>${esc(o.action)}</code></dd></dl>
+      <p class="small">${esc(ROUTE_TEXT[o.route] || "")}</p>${msgs}${ho}
+      <p class="muted small">Messages come only from approved templates filled with fixed values, so they can't invent prices, dates or promises. Every message offers STOP.</p>`;
+  const audit = a ? `<details><summary>Audit log row for this event (input masked, model and prompt version, decision, action)</summary><pre>${esc(JSON.stringify(a, null, 2))}</pre></details>`
+    : `<p class="muted small">No new audit row: ${o.duplicate_event ? "the duplicate event was acknowledged without processing" : "nothing was processed"}.</p>`;
+  const card = (num, title, body) => `<div class="card"><h3><span class="n">${num}</span>${title}</h3>${body}</div>`;
+  h += `<div class="steps">${card(1, "Capture", s1)}${card(2, "Qualify", s2)}${card(3, "Store", s3)}${card(4, "Score", s4)}${card(5, "Act", s5)}
+        <div class="card">${audit}</div></div>`;
+  $("result").innerHTML = h;
+}
+
+function renderCrm(rows) {
+  $("crm").innerHTML = `<thead><tr><th>Lead</th><th>Sources</th><th>Name</th><th>Score</th><th>Points</th><th>Confidence</th><th>Status</th><th>Owner</th><th>Msgs</th></tr></thead><tbody>` +
+    rows.map((x) => `<tr><td><code>${esc(x.id)}</code></td><td>${esc(JSON.parse(x.sources).join(", "))}</td><td>${esc(x.name || "-")}</td>
+      <td>${badge(x.score)}</td><td>${x.points ?? "-"}</td><td>${x.confidence ?? "-"}</td><td>${esc(x.status)}</td><td>${esc(x.owner)}</td><td>${x.messages_sent}</td></tr>`).join("") + "</tbody>";
+}
+
+$("send").onclick = () => send(false);
+$("sendnew").onclick = () => send(true);
+$("reset").onclick = () => { busy(true); setTimeout(() => { runAllFour(); select(current); busy(false); }, 10); };
+$("noreply").onclick = () => {
+  const id = results[current].outcome.lead_id;
+  busy(true);
+  setTimeout(() => {
+    results[current] = call("no_reply", id);
+    render(results[current], "<b>48 hours later, with no reply.</b> The scheduler re-scores the lead conservatively: one band down, then routes it.");
+    busy(false);
+  }, 10);
+};
+boot();
+</script>
+</body>
+</html>
