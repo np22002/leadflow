@@ -1,0 +1,5 @@
+.env
+*.db
+dead_letter.jsonl
+__pycache__/
+.pytest_cache/
